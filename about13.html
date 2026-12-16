@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book & Contact | ALTERNATIVE SPIRIT CO.</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-bar">Luxury Gangster-Glam Spiritual Boutique &bull; All Prices in CAD &bull; Custom PDF Deliveries</div>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">ALTERNATIVE <span>SPIRIT</span> CO.</a>
+      <nav>
+        <a href="index.html" class="">Home</a>
+        <a href="shop-all.html" class="">Shop All</a>
+        <div class="dropdown">
+          <a href="shop-all.html" class="">Collections &#9662;</a>
+          <div class="dropdown-menu">
+            <a href="motherhood-baby.html">Motherhood &amp; Baby</a>
+            <a href="tarot-divination.html">Tarot &amp; Divination</a>
+            <a href="spiritual-readings.html">Spiritual Readings</a>
+            <a href="manifestation-grimoires.html">Manifestation &amp; Grimoires</a>
+            <a href="astrology-birth-charts.html">Astrology &amp; Birth Charts</a>
+          </div>
+        </div>
+        <a href="how-it-works.html" class="">How It Works</a>
+        <a href="about.html" class="">About</a>
+        <a href="faq.html" class="">FAQ</a>
+        <a href="contact.html" class="active">Book / Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  
+  <section class="hero" style="padding: 60px 24px;">
+    <span class="hero-tag">Reserve Your Spot</span>
+    <h1>Book a Reading / Inquiry</h1>
+    <p>Submit your details below to request a custom reading, birth chart, or bespoke grimoire.</p>
+  </section>
+  <section class="container">
+    <div class="content-box">
+      <form id="bookingForm" onsubmit="handleBooking(event)">
+        <div class="form-group">
+          <label for="name">Your Full Name *</label>
+          <input type="text" id="name" name="name" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address (For PDF Delivery) *</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="service">Select Service or Grimoire *</label>
+          <select id="service" name="service" required>
+            <option value="">-- Choose an Offering (CAD) --</option>
+            <option value="3-Card Rapid Clarity ($25 CAD)">3-Card Rapid Clarity Spread — $25.00 CAD</option>
+            <option value="Luxury Love & Soulmate Dossier ($55 CAD)">Luxury Love &amp; Soulmate Dossier — $55.00 CAD</option>
+            <option value="6-Month Forecast ($75 CAD)">6-Month Empire &amp; Alignment Forecast — $75.00 CAD</option>
+            <option value="Spirit Baby Connection ($45 CAD)">Spirit Baby Connection Reading — $45.00 CAD</option>
+            <option value="Mother & Child Soul Bond ($50 CAD)">Mother &amp; Child Soul Bond Profile — $50.00 CAD</option>
+            <option value="Aura & 7-Chakra Diagnostic ($45 CAD)">Aura &amp; 7-Chakra Diagnostic — $45.00 CAD</option>
+            <option value="Spirit Guide Identification ($50 CAD)">Spirit Guide Identification &amp; Message — $50.00 CAD</option>
+            <option value="Full Natal Birth Chart ($65 CAD)">Full Natal Birth Chart Blueprint — $65.00 CAD</option>
+            <option value="Cosmic Synastry Report ($70 CAD)">Cosmic Chemistry &amp; Synastry Report — $70.00 CAD</option>
+            <option value="Bespoke Glam Grimoire ($40 CAD)">Bespoke Glam Manifestation Grimoire — $40.00 CAD</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="birthInfo">Birth Details (Date, Exact Time &amp; City — Required for Astrology)</label>
+          <input type="text" id="birthInfo" name="birthInfo" placeholder="e.g., June 7, 1994 at 9:36 AM — Kingston, ON" />
+        </div>
+        <div class="form-group">
+          <label for="questions">Your Questions, Intentions &amp; Context *</label>
+          <textarea id="questions" name="questions" rows="5" required placeholder="Share your focus area, names involved, or specific questions..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Booking Request</button>
+      </form>
+      <div id="formSuccess" style="display:none; margin-top:20px; padding:18px; border:1px solid var(--hot-pink); border-radius:6px; background:rgba(255,20,147,0.12); color:#fff;">
+        <strong>Request Ready!</strong> Your inquiry details have been formatted. Connect this form to Formspree or your preferred email handler before publishing live.
+      </div>
+    </div>
+  </section>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const preselect = params.get('service');
+    if (preselect) {
+      const sel = document.getElementById('service');
+      for (let opt of sel.options) {
+        if (opt.value.toLowerCase().includes(preselect.toLowerCase().replace(/\+/g, ' '))) {
+          sel.value = opt.value;
+          break;
+        }
+      }
+    }
+    function handleBooking(e) {
+      e.preventDefault();
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  </script>
+
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>ALTERNATIVE SPIRIT CO.</h4>
+        <p style="color: var(--chrome-muted); font-size: 0.85rem;">Unapologetic intuition, luxury custom PDF readings, astrology blueprints, and modern manifestation grimoires.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <a href="motherhood-baby.html">Motherhood &amp; Baby</a>
+        <a href="tarot-divination.html">Tarot &amp; Divination</a>
+        <a href="spiritual-readings.html">Spiritual Readings</a>
+        <a href="manifestation-grimoires.html">Manifestation &amp; Grimoires</a>
+        <a href="astrology-birth-charts.html">Astrology &amp; Birth Charts</a>
+      </div>
+      <div class="footer-col">
+        <h4>Client Care</h4>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="about.html">About the Reader</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Book a Reading</a>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <a href="digital-delivery-policy.html">Digital Service &amp; Delivery</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-conditions.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 ALTERNATIVE SPIRIT CO. All Rights Reserved. Priced in Canadian Dollars (CAD). For entertainment &amp; spiritual reflection purposes.
+    </div>
+  </footer>
+</body>
+</html>
